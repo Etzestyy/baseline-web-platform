@@ -1,0 +1,56 @@
+openapi: 3.0.0
+info:
+  title: Baseline Web Platform API
+  version: 1.0.0
+paths:
+  /api/features:
+    get:
+      summary: List features
+      parameters:
+        - in: query
+          name: browser
+          schema:
+            type: string
+        - in: query
+          name: status
+          schema:
+            type: string
+        - in: query
+          name: group
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Success
+  /api/features/{id}:
+    get:
+      summary: Get feature details
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Success
+        '404':
+          description: Feature not found
+  /api/lint:
+    post:
+      summary: Linter integration
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                code:
+                  type: string
+      responses:
+        '200':
+          description: Success
+        '400':
+          description: Invalid code block
+        '500':
+          description: Internal server error
