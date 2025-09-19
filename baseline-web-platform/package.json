@@ -1,0 +1,14 @@
+{
+  "name": "@baseline-web-platform/source",
+  "version": "0.0.0",
+  "license": "MIT",
+  "scripts": {},
+  "private": true,
+  "dependencies": {
+    "integrated": null
+  },
+  "devDependencies": {
+    "@nx/workspace": "21.5.2",
+    "nx": "21.5.2"
+  }
+}

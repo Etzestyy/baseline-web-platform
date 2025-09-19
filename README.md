@@ -1,63 +1,86 @@
-# BaselineWebPlatform
+# Baseline Web Platform Monorepo
 
-<a alt="Nx logo" href="https://nx.dev" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/nrwl/nx/master/images/nx-logo.png" width="45"></a>
+## Overview
+A unified platform for web feature support, developer tools, and integrations. Provides a single source of truth for Baseline web features, browser support, and developer APIs.
 
-✨ Your new, shiny [Nx workspace](https://nx.dev) is ready ✨.
+## Technology Stack
+- **Frontend:** React, Redux Toolkit, React Router, Tailwind CSS, Chart.js/D3.js, socket.io-client
+- **Backend:** Node.js, Express.js, TypeScript, PostgreSQL, Knex.js, express-rate-limit, jsonwebtoken, bcrypt, socket.io, Redis
+- **DevOps:** Docker, Docker Compose, GitHub Actions, AWS/GCP, Kubernetes, Nginx, Prometheus/Grafana, Sentry/Bugsnag, Lighthouse CI, dotenv
+- **Data & Tools:** Web Platform Dashboard API, web-features npm package, Postman/Insomnia, Algolia/Elasticsearch, Strapi/Sanity, standard-version
 
-[Learn more about this workspace setup and its capabilities](https://nx.dev/getting-started/intro#learn-nx?utm_source=nx_project&amp;utm_medium=readme&amp;utm_campaign=nx_projects) or run `npx nx graph` to visually explore what was created. Now, let's get you up to speed!
-
-## Run tasks
-
-To run tasks with Nx use:
-
-```sh
-npx nx <target> <project-name>
+## Folder Structure
+```
+baseline-web-platform/
+	backend/         # Node.js/Express backend
+	frontend/        # React frontend
+	vscode-extension/# VS Code extension
 ```
 
-For example:
+## Getting Started
+### Prerequisites
+- Node.js >= 18
+- PostgreSQL >= 14
 
-```sh
-npx nx build myproject
+### Setup
+```bash
+# Install dependencies for backend and frontend
+cd baseline-web-platform/backend && npm install
+cd ../frontend && npm install
 ```
 
-These targets are either [inferred automatically](https://nx.dev/concepts/inferred-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) or defined in the `project.json` or `package.json` files.
-
-[More about running tasks in the docs &raquo;](https://nx.dev/features/run-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-
-## Add new projects
-
-While you could add new projects to your workspace manually, you might want to leverage [Nx plugins](https://nx.dev/concepts/nx-plugins?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) and their [code generation](https://nx.dev/features/generate-code?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) feature.
-
-To install a new plugin you can use the `nx add` command. Here's an example of adding the React plugin:
-```sh
-npx nx add @nx/react
+### Running Locally
+#### Backend
+```bash
+cd baseline-web-platform/backend
+npm start
+```
+#### Frontend
+```bash
+cd baseline-web-platform/frontend
+npm start
 ```
 
-Use the plugin's generator to create new projects. For example, to create a new React app or library:
+## API Documentation
+| Endpoint                | Method | Description                                      |
+|------------------------|--------|--------------------------------------------------|
+| `/api/features`        | GET    | List features, supports filters                  |
+| `/api/features/:id`    | GET    | Get feature details and support history          |
+| `/api/lint`            | POST   | Linter integration, returns Baseline status      |
 
-```sh
-# Generate an app
-npx nx g @nx/react:app demo
-
-# Generate a library
-npx nx g @nx/react:lib some-lib
+### Example: Linter API
+```http
+POST /api/lint
+Content-Type: application/json
+{
+	"code": "async function foo() { fetch('/api'); }"
+}
+```
+Response:
+```json
+[
+	{ "feature": "async", "type": "js", "status": "widely available", "status_date": "2023-01-01" },
+	{ "feature": "fetch", "type": "js", "status": "newly available", "status_date": "2024-05-01" }
+]
 ```
 
-You can use `npx nx list` to get a list of installed plugins. Then, run `npx nx list <plugin-name>` to learn about more specific capabilities of a particular plugin. Alternatively, [install Nx Console](https://nx.dev/getting-started/editor-setup?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) to browse plugins and generators in your IDE.
+## Running the VS Code Extension
+- Open `vscode-extension/` in VS Code
+- Run `npm install`
+- Press F5 to launch the extension in a new Extension Development Host
 
-[Learn more about Nx plugins &raquo;](https://nx.dev/concepts/nx-plugins?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) | [Browse the plugin registry &raquo;](https://nx.dev/plugin-registry?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+## Contributing
+See `CONTRIBUTING.md` for guidelines.
 
-## Set up CI!
+## License
+MIT
 
-### Step 1
+## Open Source & Community
 
-To connect to Nx Cloud, run the following command:
-
-```sh
-npx nx connect
-```
-
-Connecting to Nx Cloud ensures a [fast and scalable CI](https://nx.dev/ci/intro/why-nx-cloud?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) pipeline. It includes features such as:
+- Licensed under the MIT License (see LICENSE)
+- See CONTRIBUTING.md for guidelines
+- Report bugs and request features via GitHub Issues
+- Join the public roadmap and discussions
 
 - [Remote caching](https://nx.dev/ci/features/remote-cache?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
 - [Task distribution across multiple machines](https://nx.dev/ci/features/distribute-task-execution?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
@@ -94,3 +117,22 @@ And join the Nx community:
 - [Follow us on X](https://twitter.com/nxdevtools) or [LinkedIn](https://www.linkedin.com/company/nrwl)
 - [Our Youtube channel](https://www.youtube.com/@nxdevtools)
 - [Our blog](https://nx.dev/blog?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+
+## Public Roadmap
+
+We use a GitHub Project Board to transparently communicate upcoming features, bug fixes, and long-term goals to the community.
+
+- [Baseline Web Platform Roadmap](https://github.com/your-org/baseline-web-platform/projects/1)
+
+### Roadmap Columns
+- **To Do**: Planned features and improvements
+- **In Progress**: Actively being developed
+- **Done**: Recently completed
+
+#### Example Cards
+- AI-powered feature recommendations
+- CLI tool enhancements
+- Mobile-first redesign
+- Internationalization (i18n)
+
+Contribute ideas or feedback via issues or the feedback form on the dashboard.

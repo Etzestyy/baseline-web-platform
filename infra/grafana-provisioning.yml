@@ -1,0 +1,27 @@
+apiVersion: 1
+providers:
+  - name: 'Baseline Dashboards'
+    orgId: 1
+    folder: ''
+    type: file
+    disableDeletion: false
+    editable: true
+    options:
+      path: /var/lib/grafana/dashboards
+
+  - name: 'Baseline Web Platform Monitoring'
+    orgId: 1
+    folder: 'Dashboards'
+    type: file
+    disableDeletion: false
+    updateIntervalSeconds: 60
+    options:
+      path: /var/lib/grafana/dashboards
+
+dashboards:
+  - name: 'System Health'
+    file: system-health.json
+  - name: 'API Metrics'
+    file: api-metrics.json
+  - name: 'Database Connections'
+    file: db-connections.json

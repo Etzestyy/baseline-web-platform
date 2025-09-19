@@ -1,0 +1,23 @@
+{
+  "name": "baseline-linter-extension",
+  "displayName": "Baseline Linter Extension",
+  "description": "VS Code extension to lint code for Baseline web features using the backend API.",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.70.0"
+  },
+  "categories": ["Other"],
+  "activationEvents": ["onCommand:baselineLinter.lintActiveCode"],
+  "main": "extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "baselineLinter.lintActiveCode",
+        "title": "Lint Active Code for Baseline Features"
+      }
+    ]
+  },
+  "dependencies": {
+    "node-fetch": "^2.6.7"
+  }
+}

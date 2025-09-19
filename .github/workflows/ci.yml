@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:14
+        env:
+          POSTGRES_DB: baseline
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      PGHOST: localhost
+      PGUSER: postgres
+      PGPASSWORD: postgres
+      PGDATABASE: baseline
+      PGPORT: 5432
+      JWT_SECRET: testsecret
+    steps:
+      - uses: actions/checkout@v3
+      - name: Set up Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: 18
+      - name: Install dependencies (backend)
+        run: cd backend && npm install
+      - name: Install dependencies (frontend)
+        run: cd frontend && npm install
+      - name: Run DB migrations
+        run: psql -h localhost -U postgres -d baseline -f backend/schema.sql
+      - name: Run backend tests
+        run: cd backend && npm test
+      - name: Run frontend tests
+        run: cd frontend && npm test
